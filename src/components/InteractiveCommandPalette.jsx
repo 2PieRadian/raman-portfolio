@@ -27,15 +27,6 @@ export default function InteractiveCommandPalette({
       },
     },
     {
-      id: "ornify",
-      category: "Projects",
-      title: "Ornify: Custom gift store",
-      subtitle: "Jump to Supabase and interactive gift box builder",
-      action: () => {
-        scrollToSection("#work");
-      },
-    },
-    {
       id: "mindcure",
       category: "Projects",
       title: "MindCurePath: Online therapy",
@@ -58,6 +49,15 @@ export default function InteractiveCommandPalette({
       category: "Projects",
       title: "Cutline: Browser audio editor",
       subtitle: "Jump to lossless WAV and MP3 waveform editor",
+      action: () => {
+        scrollToSection("#work");
+      },
+    },
+    {
+      id: "ornify",
+      category: "Projects",
+      title: "Ornify: Custom gift store",
+      subtitle: "Jump to Supabase and interactive gift box builder",
       action: () => {
         scrollToSection("#work");
       },

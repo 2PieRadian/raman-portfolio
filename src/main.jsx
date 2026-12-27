@@ -66,23 +66,9 @@ const projects = [
   },
   {
     number: "02",
-    name: "Ornify",
-    type: "Custom gift store",
-    color: "coral",
-    headline: "Build and preview your own custom gift box online.",
-    description:
-      "An online gift store where shoppers pick a box, fill it with jewelry and lifestyle items, add a personal message card, and preview the finished gift before buying.",
-    howWeDidIt:
-      "I built an interactive box builder that tracks space and price as you add items, checks if delivery is available in your area, and tracks the parcel to your door.",
-    stack: ["React.js", "TypeScript", "Node.js", "Express", "Supabase"],
-    date: "Sep to Oct 2026",
-    links: [{ label: "Visit Ornify", href: links.ornify }],
-  },
-  {
-    number: "03",
     name: "MindCurePath",
     type: "Online therapy",
-    color: "ink",
+    color: "coral",
     headline: "Book private online therapy sessions with licensed counsellors.",
     description:
       "A web and mobile platform where people find therapists by specialty, book private 1-on-1 video sessions, and take confidential mental wellness check-ins.",
@@ -93,10 +79,10 @@ const projects = [
     links: [{ label: "Visit MindCurePath", href: links.mind }],
   },
   {
-    number: "04",
+    number: "03",
     name: "Noteloo",
     type: "Browser piano studio",
-    color: "coral",
+    color: "ink",
     headline: "Turn piano music into 4K videos and studio audio in your browser.",
     description:
       "A web studio where pianists drop in a MIDI song or plug in a real keyboard to customize a 3D or 2D piano stage, convert MIDI into realistic piano audio, and export watermark-free 4K videos.",
@@ -110,7 +96,7 @@ const projects = [
     ],
   },
   {
-    number: "05",
+    number: "04",
     name: "Cutline",
     type: "Browser audio editor",
     color: "lilac",
@@ -125,6 +111,20 @@ const projects = [
       { label: "Open Cutline", href: links.cutline },
       { label: "GitHub", href: links.cutlineGithub },
     ],
+  },
+  {
+    number: "05",
+    name: "Ornify",
+    type: "Custom gift store",
+    color: "coral",
+    headline: "Build and preview your own custom gift box online.",
+    description:
+      "An online gift store where shoppers pick a box, fill it with jewelry and lifestyle items, add a personal message card, and preview the finished gift before buying.",
+    howWeDidIt:
+      "I built an interactive box builder that tracks space and price as you add items, checks if delivery is available in your area, and tracks the parcel to your door.",
+    stack: ["React.js", "TypeScript", "Node.js", "Express", "Supabase"],
+    date: "Sep to Oct 2026",
+    links: [{ label: "Visit Ornify", href: links.ornify }],
   },
   {
     number: "06",
