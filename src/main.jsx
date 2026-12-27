@@ -3,34 +3,23 @@ import { createRoot } from "react-dom/client";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Asterisk,
   Github,
   Linkedin,
   Mail,
   Phone,
-  ExternalLink,
-  Menu,
-  X,
   Code2,
   Terminal,
   Layers3,
   Cloud,
   Database,
   Cpu,
-  GraduationCap,
   Disc,
-  Command,
-  Volume2,
-  VolumeX,
-  Copy,
-  Check,
-  Sparkles,
 } from "lucide-react";
 
 import MusicPlayer from "./components/MusicPlayer";
 import CustomCursor from "./components/CustomCursor";
 import SmoothScroll, { scrollToSection, getLenis } from "./components/SmoothScroll";
-import InteractiveHeroCanvas, { fireAwwwardsConfetti, LiveTimeTicker } from "./components/InteractiveHeroCanvas";
+import InteractiveHeroCanvas, { LiveTimeTicker } from "./components/InteractiveHeroCanvas";
 import Project3DCard from "./components/Project3DCard";
 import MarqueeRibbon from "./components/MarqueeRibbon";
 import SkillsInteractiveFilter from "./components/SkillsInteractiveFilter";
@@ -39,6 +28,7 @@ import ToastNotification from "./components/ToastNotification";
 import { sfx } from "./utils/sfx";
 
 import "./styles.css";
+import "./components/EditorialSystem.css";
 
 const links = {
   email: "mailto:ramanbhardwaj2005@gmail.com",
@@ -156,7 +146,7 @@ const experience = [
   {
     company: "Wash and Wow",
     role: "Freelance Full-Stack Developer",
-    date: "APRIL 2026 — MAY 2026",
+    date: "Apr to May 2026",
     href: links.wash,
     detail: "Production mobile app and distributed service architecture.",
     points: [
@@ -182,7 +172,7 @@ const experience = [
   {
     company: "Ornify",
     role: "Backend Developer",
-    date: "SEP 2026 — OCT 2026",
+    date: "Sep to Oct 2026",
     href: links.ornify,
     detail: "Scalable commerce backend and automated fulfillment.",
     points: [
@@ -204,7 +194,7 @@ const experience = [
   {
     company: "MindCurePath Consultancy Pvt. Ltd.",
     role: "Freelance Full-Stack Software Developer",
-    date: "DEC 2025 — MARCH 2026",
+    date: "Dec 2025 to Mar 2026",
     href: links.mind,
     detail: "A live tele-counselling product serving real users.",
     points: [
@@ -280,47 +270,29 @@ const skillGroups = [
 
 const awards = [
   {
-    title: "Smart India Hackathon (SIH) — Top 45",
-    detail: "Shortlisted out of 348 teams · Internal Round",
+    title: "Smart India Hackathon (SIH): Top 45",
+    detail: "Shortlisted out of 348 teams, Internal Round",
     href: "https://drive.google.com/file/d/1aU1eIwNgv1felkl1Dxz7rH6V-hhDpYBw/view",
   },
   {
-    title: "Exploratory Data Analysis — NASSCOM & MeitY",
-    detail: "FutureSkills Prime · Gold Category (95%)",
+    title: "Exploratory Data Analysis, NASSCOM & MeitY",
+    detail: "FutureSkills Prime, Gold Category (95%)",
     href: "https://drive.google.com/file/d/1Ds2TovnRdCeqQfnttiXCiPdTb8jmvKaB/view?usp=sharing",
   },
   {
-    title: "AWS Academy Graduate — Cloud Architecting",
+    title: "AWS Academy Graduate: Cloud Architecting",
     detail: "AWS Academy",
     href: "https://www.credly.com/badges/2a428992-393e-46d7-b78b-c7d815c2e197/public_url",
   },
   {
-    title: "Java — Advanced Concepts for High-Performance Development",
+    title: "Java: Advanced Concepts for High-Performance Development",
     detail: "LinkedIn Learning Certification",
     href: "https://www.linkedin.com/learning/certificates/a328bafa1f70ae8b0f339cf6f5c1a5125b8e38f49e96aa6aaaebd9372552091c",
   },
 ];
 
 function SectionLabel({ children, light = false }) {
-  return (
-    <div className={`eyebrow ${light ? "light" : ""}`}>
-      <Asterisk
-        size={14}
-        className="spin-hover"
-        onClick={(e) => {
-          e.stopPropagation();
-          const rect = e.currentTarget.getBoundingClientRect();
-          fireAwwwardsConfetti(
-            (rect.left + rect.width / 2) / window.innerWidth,
-            (rect.top + rect.height / 2) / window.innerHeight
-          );
-        }}
-        data-cursor="click"
-        data-cursor-text="BURST ✳"
-      />{" "}
-      {children}
-    </div>
-  );
+  return <div className={`eyebrow ${light ? "light" : ""}`}>{children}</div>;
 }
 
 function ActuallyBox() {
@@ -388,8 +360,6 @@ function ActuallyBox() {
     <span
       ref={boxRef}
       className="highlight-word kinetic-word actually-perspective-box"
-      onClick={() => sfx.playPop()}
-      data-cursor="click"
     >
       <span className="actually-text-depth">actually</span>
     </span>
@@ -610,19 +580,12 @@ function App() {
   const [musicState, setMusicState] = useState(null);
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-  const [isSfxOn, setIsSfxOn] = useState(true);
 
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage("");
     }, 2800);
-  };
-
-  const handleToggleSfx = () => {
-    const next = sfx.toggleSound();
-    setIsSfxOn(next);
-    showToast(next ? "🔔 Sound FX enabled" : "🔕 Sound FX muted");
   };
 
   useEffect(() => {
@@ -642,27 +605,18 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleStampClick = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    fireAwwwardsConfetti(
-      (rect.left + rect.width / 2) / window.innerWidth,
-      (rect.top + rect.height / 2) / window.innerHeight
-    );
-    showToast("✳ Building code with a point of view!");
-  };
-
   const handleCopyEmail = (e) => {
     e.preventDefault();
     navigator.clipboard?.writeText("ramanbhardwaj2005@gmail.com");
     sfx.playChime();
-    showToast("✓ Copied ramanbhardwaj2005@gmail.com to clipboard!");
+    showToast("Copied ramanbhardwaj2005@gmail.com");
   };
 
   const handleCopyPhone = (e) => {
     e.preventDefault();
     navigator.clipboard?.writeText("+919318387705");
     sfx.playChime();
-    showToast("✓ Copied +91 9318387705 to clipboard!");
+    showToast("Copied +91 9318387705");
   };
 
   return (
@@ -695,11 +649,11 @@ function App() {
 
           <div className="hero-inner">
             <div className="hero-kicker">
-              <SectionLabel>A DEVELOPER WHO LIKES THE DETAILS</SectionLabel>
+              <SectionLabel>A developer who cares about the details</SectionLabel>
               <div className="hero-kicker-badges">
                 <LiveTimeTicker />
                 <span className="availability">
-                  OPEN TO OPPORTUNITIES
+                  Open to opportunities
                 </span>
               </div>
             </div>
@@ -718,22 +672,6 @@ function App() {
               <br />
               <span className="kinetic-line">
                 <span className="outlined-word kinetic-word">work.</span>
-                {/* <span
-                  className="hero-star"
-                  onClick={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    fireAwwwardsConfetti(
-                      (rect.left + rect.width / 2) / window.innerWidth,
-                      (rect.top + rect.height / 2) / window.innerHeight
-                    );
-                    showToast("✳ Starburst unlocked!");
-                  }}
-                  title="Click for celebration burst!"
-                  data-cursor="click"
-                  data-cursor-text="BURST ✳"
-                >
-                  ✳
-                </span> */}
               </span>
             </h1>
 
@@ -751,44 +689,26 @@ function App() {
                   data-offset-mobile="125"
                   data-magnetic
                   onClick={() => sfx.playPop()}
-                  data-cursor-text="WORK ↓"
+                  data-cursor-text="WORK"
                 >
-                  Explore my work <ArrowDownRight size={19} />
+                  View my work <ArrowDownRight size={19} aria-hidden="true" />
                 </a>
-
-                {/* <div
-                  className="hero-stamp interactive-stamp"
-                  onClick={handleStampClick}
-                  data-magnetic
-                  data-cursor="click"
-                  data-cursor-text="BURST ✳"
-                  title="Click for celebration blast!"
-                >
-                  <div className="stamp-inner">
-                    CODE WITH
-                    <br />A POINT OF VIEW{" "}
-                    <Asterisk size={20} className="stamp-star" />
-                  </div>
-                </div> */}
               </div>
             </div>
 
             <div className="hero-index">
-              <span className="hero-index-location">INDIA · GHAZIABAD</span>
+              <span className="hero-index-location">Ghaziabad, India</span>
             </div>
           </div>
-
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
         </section>
 
-        {/* KINETIC MARQUEE RIBBONS */}
+        {/* SCROLLING ENGINEERING STRIP */}
         <MarqueeRibbon />
 
         {/* ABOUT SECTION */}
         <section className="intro section-pad reveal" id="about">
           <div className="intro-heading">
-            <SectionLabel>THE SHORT VERSION</SectionLabel>
+            <SectionLabel>The short version</SectionLabel>
             <h2>
               Serious about
               <br />
@@ -800,7 +720,7 @@ function App() {
 
           <div className="intro-copy">
             <p className="lead">
-              I’m Raman Bhardwaj — a Computer Science and Engineering student
+              I’m Raman Bhardwaj, a Computer Science and Engineering student
               focused on building full-stack products, backend systems, and
               practical software.
             </p>
@@ -820,7 +740,7 @@ function App() {
                 onClick={() => sfx.playPop()}
                 data-cursor="external"
               >
-                <Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} />
+                <Linkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a
                 href={links.github}
@@ -830,7 +750,7 @@ function App() {
                 onClick={() => sfx.playPop()}
                 data-cursor="external"
               >
-                <Github size={16} /> GitHub <ArrowUpRight size={14} />
+                <Github size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <button
                 type="button"
@@ -843,11 +763,10 @@ function App() {
                 title="Click to play soundtrack"
                 data-magnetic
                 data-cursor="click"
-                data-cursor-text="DECK ♫"
+                data-cursor-text="DECK"
               >
-                <Disc size={15} className="spin-slow" /> Listening to:{" "}
-                {musicState?.currentTrack?.title || "Love, Maybe"}{" "}
-                <Asterisk size={12} />
+                <Disc size={15} className="spin-slow" aria-hidden="true" /> Listening to:{" "}
+                {musicState?.currentTrack?.title || "Love, Maybe"}
               </button>
             </div>
           </div>
@@ -857,7 +776,7 @@ function App() {
         <section className="work-section section-pad" id="work">
           <div className="section-heading reveal">
             <div>
-              <SectionLabel>THINGS OUT IN THE WORLD</SectionLabel>
+              <SectionLabel>Selected work</SectionLabel>
               <h2>
                 Proof of work.
                 <br />
@@ -886,33 +805,20 @@ function App() {
         {/* MANIFESTO SECTION */}
         <section className="manifesto">
           <div className="manifesto-inner reveal">
-            <SectionLabel light>A FEW THINGS I BUILD BY</SectionLabel>
-            <h2>
-              Make it <span>useful.</span>
-              <br />
-              Make it <span>reliable.</span>
-              <br />
-              Make it <u>matter.</u>
-            </h2>
-            <p>
-              Good software should solve a real problem.
-              <br />
-              Great software should keep solving it.
-            </p>
-            <div
-              className="manifesto-spark spin-hover"
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                fireAwwwardsConfetti(
-                  (rect.left + rect.width / 2) / window.innerWidth,
-                  (rect.top + rect.height / 2) / window.innerHeight
-                );
-                showToast("✳ Make it matter!");
-              }}
-              data-cursor="click"
-              data-cursor-text="BURST ✳"
-            >
-              ✳
+            <SectionLabel light>Principles I build by</SectionLabel>
+            <div className="manifesto-grid">
+              <h2>
+                Make it <span>useful.</span>
+                <br />
+                Make it <span>reliable.</span>
+                <br />
+                Make it <u>matter.</u>
+              </h2>
+              <p className="manifesto-note">
+                Good software solves a real problem.
+                <br />
+                Great software keeps solving it.
+              </p>
             </div>
           </div>
         </section>
@@ -921,7 +827,7 @@ function App() {
         <section className="experience-section section-pad" id="experience">
           <div className="section-heading reveal">
             <div>
-              <SectionLabel>WHERE IDEAS MET REAL USERS</SectionLabel>
+              <SectionLabel>Work experience</SectionLabel>
               <h2>
                 Work in the
                 <br />
@@ -940,7 +846,6 @@ function App() {
               <article
                 className="job reveal awwwards-job-card"
                 key={job.company}
-                onMouseEnter={() => sfx.playPop()}
               >
                 <div className="job-index">0{i + 1}</div>
                 <div className="job-main">
@@ -954,7 +859,7 @@ function App() {
                           data-magnetic
                           data-cursor="external"
                         >
-                          {job.company} <ArrowUpRight size={16} />
+                          {job.company} <ArrowUpRight size={18} aria-hidden="true" />
                         </a>
                       </h3>
                       <p>{job.role}</p>
@@ -977,7 +882,7 @@ function App() {
         <section className="toolkit-section section-pad" id="toolkit">
           <div className="section-heading reveal">
             <div>
-              <SectionLabel>TOOLS OF THE TRADE</SectionLabel>
+              <SectionLabel>Tools of the trade</SectionLabel>
               <h2>
                 A broad toolkit.
                 <br />
@@ -997,10 +902,10 @@ function App() {
         {/* CREDENTIALS & EDUCATION */}
         <section className="credentials section-pad">
           <div className="credentials-col reveal">
-            <SectionLabel>GOOD TO KNOW</SectionLabel>
+            <SectionLabel>Milestones</SectionLabel>
             <h2>
               Milestones
-              <br />& <span>learning.</span>
+              <br />&amp; <span>learning.</span>
             </h2>
             <div className="award-list">
               {awards.map((a, i) => (
@@ -1011,40 +916,37 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="external"
-                  data-cursor-text="VIEW ↗"
-                  onMouseEnter={() => sfx.playPop()}
+                  data-cursor-text="OPEN"
+                  onClick={() => sfx.playPop()}
                 >
                   <span className="award-num">0{i + 1}</span>
                   <span>
                     <b>{a.title}</b>
                     <small>{a.detail}</small>
                   </span>
-                  <ArrowUpRight size={20} className="award-arrow" />
+                  <ArrowUpRight size={20} className="award-arrow" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="education-card reveal" onMouseEnter={() => sfx.playPop()}>
-            <div className="edu-icon">
-              <GraduationCap size={27} />
-            </div>
-            <SectionLabel>EDUCATION</SectionLabel>
+          <div className="education-card reveal">
+            <SectionLabel>Education</SectionLabel>
             <h3>
               ABES Engineering
               <br />
               College
             </h3>
             <p>Bachelor of Technology</p>
-            <b>Computer Science and Engineering (AI & ML)</b>
+            <b>Computer Science and Engineering (AI &amp; ML)</b>
             <div className="edu-meta">
-              <span>GHAZIABAD, UTTAR PRADESH, IN</span>
-              <span>OCT 2023 — OCT 2027</span>
+              <span>Ghaziabad, Uttar Pradesh, IN</span>
+              <span>Oct 2023 to Oct 2027</span>
             </div>
             <div className="coursework">
-              <small>COURSES</small>
+              <small>Coursework</small>
               <p>
-                Operating Systems · Data Structures · Design & Analysis of Algorithms · Artificial Intelligence · Machine Learning · Networking · Databases
+                Operating Systems, Data Structures, Design &amp; Analysis of Algorithms, Artificial Intelligence, Machine Learning, Networking, Databases
               </p>
             </div>
           </div>
@@ -1053,37 +955,24 @@ function App() {
         {/* FOOTER */}
         <footer className="footer" id="contact">
           <div className="footer-top">
-            <SectionLabel light>HAVE A GOOD ONE IN MIND?</SectionLabel>
-            <div
-              className="footer-star spin-hover"
-              onClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                fireAwwwardsConfetti(
-                  (rect.left + rect.width / 2) / window.innerWidth,
-                  (rect.top + rect.height / 2) / window.innerHeight
-                );
-                showToast("✳ Let's make something matter!");
-              }}
-              data-cursor="click"
-              data-cursor-text="BURST ✳"
-            >
-              ✳
+            <SectionLabel light>Get in touch</SectionLabel>
+            <div className="footer-cta-row">
+              <h2>
+                Let’s make
+                <br />
+                <em>something</em>
+                <br />
+                matter.
+              </h2>
+              <a
+                className="footer-button"
+                href={links.email}
+                data-magnetic
+                onClick={() => sfx.playPop()}
+              >
+                Say hello <ArrowUpRight size={20} aria-hidden="true" />
+              </a>
             </div>
-            <h2>
-              Let’s make
-              <br />
-              <em>something</em>
-              <br />
-              matter.
-            </h2>
-            <a
-              className="footer-button"
-              href={links.email}
-              data-magnetic
-              onClick={() => sfx.playPop()}
-            >
-              Say hello <ArrowUpRight size={20} />
-            </a>
           </div>
 
           <div className="footer-bottom">
@@ -1093,7 +982,7 @@ function App() {
               data-magnetic
               onClick={() => sfx.playPop()}
             >
-              <span className="mark">✳</span> raman
+              <span className="mark" aria-hidden="true">✳</span> raman
               <span className="wordmark-light">bhardwaj.</span>
             </a>
 
@@ -1106,7 +995,7 @@ function App() {
                 data-cursor-text="COPY"
                 title="Click to copy email address"
               >
-                <Mail size={19} /> ramanbhardwaj2005@gmail.com
+                <Mail size={19} aria-hidden="true" /> ramanbhardwaj2005@gmail.com
               </a>
               <a
                 href={links.phone}
@@ -1116,7 +1005,7 @@ function App() {
                 data-cursor-text="COPY"
                 title="Click to copy phone number"
               >
-                <Phone size={19} /> +91 9318387705
+                <Phone size={19} aria-hidden="true" /> +91 9318387705
               </a>
               <a
                 href={links.linkedin}
@@ -1126,7 +1015,7 @@ function App() {
                 onClick={() => sfx.playPop()}
                 data-cursor="external"
               >
-                <Linkedin size={19} /> LinkedIn
+                <Linkedin size={19} aria-hidden="true" /> LinkedIn
               </a>
               <a
                 href={links.github}
@@ -1136,7 +1025,7 @@ function App() {
                 onClick={() => sfx.playPop()}
                 data-cursor="external"
               >
-                <Github size={19} /> GitHub
+                <Github size={19} aria-hidden="true" /> GitHub
               </a>
             </div>
           </div>

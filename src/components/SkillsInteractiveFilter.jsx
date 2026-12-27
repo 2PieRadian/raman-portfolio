@@ -3,80 +3,80 @@ import { sfx } from "../utils/sfx";
 
 export default function SkillsInteractiveFilter({ skillGroups }) {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [hoveredTag, setHoveredTag] = useState(null);
 
   const categories = [
-    { id: "all", label: "ALL" },
-    { id: "Languages", label: "LANGUAGES" },
-    { id: "Mobile & Frontend", label: "MOBILE & WEB" },
-    { id: "Backend & Distributed Systems", label: "BACKEND" },
-    { id: "Cloud, DevOps & Systems", label: "CLOUD & DEVOPS" },
-    { id: "Databases & Storage", label: "DATABASES" },
+    { id: "all", label: "All" },
+    { id: "Languages", label: "Languages" },
+    { id: "Mobile & Frontend", label: "Mobile & Web" },
+    { id: "Backend & Distributed Systems", label: "Backend" },
+    { id: "Cloud, DevOps & Systems", label: "Cloud & DevOps" },
+    { id: "Databases & Storage", label: "Databases" },
     { id: "AI, Speech & NLP", label: "AI & NLP" },
   ];
 
-  const filteredGroups = activeCategory === "all"
-    ? skillGroups
-    : skillGroups.filter((g) => g.title.toLowerCase().includes(activeCategory.toLowerCase()));
+  const filteredGroups =
+    activeCategory === "all"
+      ? skillGroups
+      : skillGroups.filter((g) =>
+          g.title.toLowerCase().includes(activeCategory.toLowerCase())
+        );
 
   const handleCategorySelect = (e, id) => {
     sfx.playPop();
     setActiveCategory(id);
     try {
-      e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    } catch (_) { }
+      e.currentTarget.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    } catch (_) {}
   };
 
   return (
     <div className="skills-interactive-container">
-      {/* Category Filter Pills */}
-      <div className="skills-filter-bar">
+      <div
+        className="skills-filter-bar"
+        role="group"
+        aria-label="Filter toolkit by category"
+      >
         {categories.map((cat) => (
           <button
             key={cat.id}
             type="button"
             className={`filter-pill ${activeCategory === cat.id ? "active" : ""}`}
+            aria-pressed={activeCategory === cat.id}
             onClick={(e) => handleCategorySelect(e, cat.id)}
-            data-cursor="click"
-            data-cursor-text="FILTER"
           >
             {cat.label}
           </button>
         ))}
       </div>
 
-      {/* Filtered Grid of Skills */}
       <div className="skills-grid">
-        {filteredGroups.map((g) => {
-          const Icon = g.icon;
+        {filteredGroups.map((g, idx) => {
           const itemsList = g.items.split(", ");
+          const num = String(idx + 1).padStart(2, "0");
           return (
             <article
-              className={`skill-card ${g.color} awwwards-skill-card`}
+              className={`skill-card ${g.color} editorial-skill-card`}
               key={g.title}
-              onMouseEnter={() => sfx.playPop()}
             >
-              <div className="skill-top">
-                <div className="skill-icon-bubble">
-                  <Icon size={22} color="var(--ink)" />
-                </div>
-              </div>
+              <header className="editorial-skill-head">
+                <span className="editorial-skill-num">{num}</span>
+                <h3>{g.title}</h3>
+              </header>
 
-              <h3>{g.title}</h3>
-
-              {/* Interactive Skill Chips */}
-              <div className="skill-chips-wrap">
+              <ul
+                className="editorial-skill-list"
+                aria-label={`${g.title} skills`}
+              >
                 {itemsList.map((item) => (
-                  <span
-                    key={item}
-                    className={`skill-chip ${hoveredTag === item ? "highlight" : ""}`}
-                    onMouseEnter={() => setHoveredTag(item)}
-                    onMouseLeave={() => setHoveredTag(null)}
-                  >
+                  <li key={item} className="editorial-skill-item">
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </article>
           );
         })}
@@ -84,4 +84,3 @@ export default function SkillsInteractiveFilter({ skillGroups }) {
     </div>
   );
 }
-

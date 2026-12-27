@@ -1,54 +1,50 @@
-import React from "react";
-import { Asterisk, Sparkles } from "lucide-react";
+import React, { useState } from "react";
+import { Pause, Play } from "lucide-react";
+
+const domains = [
+  "FULL-STACK PRODUCTS",
+  "REACT NATIVE & EXPO",
+  "POSTGRESQL & SUPABASE",
+  "THREE.JS & WEBCODECS",
+  "WEB AUDIO & CANVAS",
+  "NODE.JS MICROSERVICES",
+  "DOCKER & CI/CD",
+  "WEBSOCKETS & WEBRTC",
+];
 
 export default function MarqueeRibbon() {
-  const itemsTop = [
-    "DISTRIBUTED MICROSERVICES",
-    "EVENT-DRIVEN ARCHITECTURE",
-    "REACT NATIVE & EXPO",
-    "POSTGRESQL & SUPABASE",
-    "FULL-STACK SYSTEM DESIGN",
-    "CLEAN OOP & CONCURRENCY",
-    "DOCKER & CI/CD PIPELINES",
-    "SPEECH & AI INTEGRATIONS",
-  ];
-
-  const itemsBottom = [
-    "HIGH-PERFORMANCE BACKENDS",
-    "ZERO COMPROMISE RELIABILITY",
-    "WEBSOCKET & REALTIME APIS",
-    "PRODUCTION-FIRST MINDSET",
-    "FAST & INTENTIONAL SOFTWARE",
-    "SECURE BY DESIGN",
-    "MODERN INTERFACES",
-  ];
+  const [paused, setPaused] = useState(false);
 
   return (
-    <div className="awwwards-marquee-container" aria-hidden="true">
-      {/* Top Ribbon (Lime background, Ink text, angles slightly) */}
-      <div className="marquee-ribbon ribbon-lime">
-        <div className="marquee-track track-left">
-          {[...itemsTop, ...itemsTop, ...itemsTop].map((item, idx) => (
-            <span key={idx} className="marquee-item">
-              <Asterisk size={16} className="marquee-star" />
+    <div
+      className={`editorial-ticker ${paused ? "is-paused" : ""}`}
+      aria-label="Core engineering areas"
+    >
+      <div className="editorial-ticker__viewport" aria-hidden="true">
+        <div className="editorial-ticker__track">
+          {[...domains, ...domains, ...domains].map((item, idx) => (
+            <span key={idx} className="editorial-ticker__item">
+              <span className="editorial-ticker__sep">/</span>
               <span>{item}</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* Bottom Ribbon (Ink background, Paper & Lilac text, moves reverse) */}
-      <div className="marquee-ribbon ribbon-ink">
-        <div className="marquee-track track-right">
-          {[...itemsBottom, ...itemsBottom, ...itemsBottom].map((item, idx) => (
-            <span key={idx} className="marquee-item">
-              <span className="marquee-glyph">✦</span>
-              <span>{item}</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <button
+        type="button"
+        className="editorial-ticker__toggle"
+        onClick={() => setPaused((prev) => !prev)}
+        aria-pressed={paused}
+        aria-label={paused ? "Resume scrolling strip" : "Pause scrolling strip"}
+      >
+        {paused ? (
+          <Play size={13} aria-hidden="true" />
+        ) : (
+          <Pause size={13} aria-hidden="true" />
+        )}
+        <span>{paused ? "Play" : "Pause"}</span>
+      </button>
     </div>
   );
 }
-

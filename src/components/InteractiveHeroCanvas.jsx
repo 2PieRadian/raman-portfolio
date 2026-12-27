@@ -27,7 +27,7 @@ export function fireAwwwardsConfetti(originX = 0.5, originY = 0.5) {
   });
 }
 
-// Live Indian Standard Time Ticker (used cleanly across desktop and mobile layouts)
+// Live Indian Standard Time Ticker with tabular numerals so digits never jitter
 export function LiveTimeTicker() {
   const [istTime, setIstTime] = useState("");
 
@@ -51,9 +51,9 @@ export function LiveTimeTicker() {
 
   return (
     <div className="hero-live-time-ticker">
-      <span className="live-time-label">GHAZIABAD, IN</span>
-      <span className="live-time-sep">/</span>
-      <span className="live-time-val">{istTime || "LIVE"}</span>
+      <span className="live-time-label">Ghaziabad, IN</span>
+      <span className="live-time-sep" aria-hidden="true">/</span>
+      <span className="live-time-val">{istTime || "IST"}</span>
     </div>
   );
 }
@@ -61,16 +61,76 @@ export function LiveTimeTicker() {
 export default function InteractiveHeroCanvas() {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const mouseRef = useRef({ x: -1000, y: -1000, radius: 140 });
+  const mouseRef = useRef({ x: -1000, y: -1000, radius: 130 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let animationFrameId;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animationFrameId = null;
     let isVisible = true;
+    let particles = [];
+    const glyphs = ["+", "·", "×"];
 
-    // Responsive sizing
+    const initParticles = (width, height) => {
+      particles = [];
+      const particleCount = Math.min(28, Math.max(12, Math.floor((width * height) / 42000)));
+      for (let i = 0; i < particleCount; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        particles.push({
+          x,
+          y,
+          originX: x,
+          originY: y,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          glyph: glyphs[i % glyphs.length],
+          size: Math.random() * 4 + 10,
+          color: "rgba(33, 27, 45, 0.16)",
+        });
+      }
+    };
+
+    const drawFrame = () => {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const mouse = mouseRef.current;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (!reducedMotion) {
+          p.originX += p.vx;
+          p.originY += p.vy;
+
+          if (p.originX < 0 || p.originX > rect.width) p.vx *= -1;
+          if (p.originY < 0 || p.originY > rect.height) p.vy *= -1;
+
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < mouse.radius) {
+            const force = (mouse.radius - dist) / mouse.radius;
+            const angle = Math.atan2(dy, dx);
+            p.x -= Math.cos(angle) * force * 8;
+            p.y -= Math.sin(angle) * force * 8;
+          } else {
+            p.x += (p.originX - p.x) * 0.05;
+            p.y += (p.originY - p.y) * 0.05;
+          }
+        }
+
+        ctx.fillStyle = p.color;
+        ctx.font = `500 ${p.size}px "DM Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.glyph, p.x, p.y);
+      }
+    };
+
     const handleResize = () => {
       if (!canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -79,34 +139,9 @@ export default function InteractiveHeroCanvas() {
       canvas.height = rect.height * dpr;
       canvas.style.width = `${rect.width}px`;
       canvas.style.height = `${rect.height}px`;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initParticles(rect.width, rect.height);
-    };
-
-    // Particle nodes: neo-brutalist glyphs (+, ✳, ·, ▫)
-    let particles = [];
-    const glyphs = ["+", "✳", "·", "▫", "×"];
-
-    const initParticles = (width, height) => {
-      particles = [];
-      const particleCount = Math.floor((width * height) / 22000); // Optimized mobile density
-      for (let i = 0; i < Math.max(particleCount, 16); i++) {
-        const x = Math.random() * width;
-        const y = Math.random() * height;
-        particles.push({
-          x,
-          y,
-          originX: x,
-          originY: y,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-          size: Math.random() * 6 + 10,
-          color: Math.random() > 0.4 ? "rgba(33, 27, 45, 0.18)" : "rgba(33, 27, 45, 0.35)",
-          rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.02,
-        });
-      }
+      if (reducedMotion) drawFrame();
     };
 
     const handleMouseMove = (e) => {
@@ -121,12 +156,13 @@ export default function InteractiveHeroCanvas() {
     };
 
     window.addEventListener("resize", handleResize);
-    canvas.parentElement.addEventListener("mousemove", handleMouseMove, { passive: true });
-    canvas.parentElement.addEventListener("mouseleave", handleMouseLeave);
+    if (!reducedMotion && canvas.parentElement) {
+      canvas.parentElement.addEventListener("mousemove", handleMouseMove, { passive: true });
+      canvas.parentElement.addEventListener("mouseleave", handleMouseLeave);
+    }
 
     handleResize();
 
-    // Intersection observer to pause off-screen rendering
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
@@ -135,77 +171,13 @@ export default function InteractiveHeroCanvas() {
     );
     if (containerRef.current) observer.observe(containerRef.current);
 
-    // Animation loop
-    const render = () => {
-      if (!isVisible) {
+    if (!reducedMotion) {
+      const render = () => {
+        if (isVisible) drawFrame();
         animationFrameId = requestAnimationFrame(render);
-        return;
-      }
-
-      const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-
-      const mouse = mouseRef.current;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Natural drifting
-        p.originX += p.vx;
-        p.originY += p.vy;
-        p.rotation += p.rotSpeed;
-
-        if (p.originX < 0 || p.originX > rect.width) p.vx *= -1;
-        if (p.originY < 0 || p.originY > rect.height) p.vy *= -1;
-
-        // Physics reaction to mouse proximity
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          const angle = Math.atan2(dy, dx);
-          p.x -= Math.cos(angle) * force * 10;
-          p.y -= Math.sin(angle) * force * 10;
-        } else {
-          // Elastic spring back to home position
-          p.x += (p.originX - p.x) * 0.05;
-          p.y += (p.originY - p.y) * 0.05;
-        }
-
-        // Draw particle glyph
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
-        ctx.fillStyle = p.color;
-        ctx.font = `600 ${p.size}px "DM Mono", monospace`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(p.glyph, 0, 0);
-        ctx.restore();
-
-        // Connect nearby points with delicate dashed lines
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist2 = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist2 < 95) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(33, 27, 45, ${0.08 * (1 - dist2 / 95)})`;
-            ctx.lineWidth = 1;
-            ctx.setLineDash([3, 4]);
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-            ctx.setLineDash([]);
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
+      };
+      render();
+    }
 
     return () => {
       window.removeEventListener("resize", handleResize);
@@ -214,7 +186,7 @@ export default function InteractiveHeroCanvas() {
         canvas.parentElement.removeEventListener("mouseleave", handleMouseLeave);
       }
       observer.disconnect();
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

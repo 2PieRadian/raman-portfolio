@@ -1,20 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import {
-  Search,
-  Command,
-  ArrowRight,
-  Sparkles,
-  Mail,
-  Phone,
-  Music,
-  ExternalLink,
-  Briefcase,
-  Layers,
-  Volume2,
-  VolumeX,
-  X,
-  Terminal,
-} from "lucide-react";
+import { ArrowRight, X, Terminal } from "lucide-react";
 import { scrollToSection } from "./SmoothScroll";
 import { fireAwwwardsConfetti } from "./InteractiveHeroCanvas";
 import { sfx } from "../utils/sfx";
@@ -34,62 +19,62 @@ export default function InteractiveCommandPalette({
   const commands = [
     {
       id: "wash-and-wow",
-      category: "PROJECTS",
-      title: "Wash and Wow — On-Demand Laundry",
-      subtitle: "Jump to React Native & Microservices build",
+      category: "Projects",
+      title: "Wash and Wow: On-demand laundry",
+      subtitle: "Jump to React Native and microservices build",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "ornify",
-      category: "PROJECTS",
-      title: "Ornify — Luxury Gift E-Commerce",
-      subtitle: "Jump to Supabase & Variant Builder",
+      category: "Projects",
+      title: "Ornify: Custom gift store",
+      subtitle: "Jump to Supabase and interactive gift box builder",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "mindcure",
-      category: "PROJECTS",
-      title: "MindCurePath — Tele-Counselling",
-      subtitle: "Jump to WebRTC & Healthcare platform",
+      category: "Projects",
+      title: "MindCurePath: Online therapy",
+      subtitle: "Jump to WebRTC video counselling platform",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "noteloo",
-      category: "PROJECTS",
-      title: "Noteloo — 3D Piano & 4K Video Studio",
-      subtitle: "Jump to Three.js, WebCodecs & MIDI audio studio",
+      category: "Projects",
+      title: "Noteloo: Browser piano studio",
+      subtitle: "Jump to Three.js, WebCodecs, and MIDI audio studio",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "cutline",
-      category: "PROJECTS",
-      title: "Cutline — Lossless Audio Workstation",
-      subtitle: "Jump to Web Audio cutter, WAV parser & MP3 frame splicer",
+      category: "Projects",
+      title: "Cutline: Browser audio editor",
+      subtitle: "Jump to lossless WAV and MP3 waveform editor",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "chess",
-      category: "PROJECTS",
+      category: "Projects",
       title: "Distributed Java Chess Engine",
-      subtitle: "Jump to OOP & WebSocket engine",
+      subtitle: "Jump to live multiplayer Java and WebSocket engine",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
       id: "nav-experience",
-      category: "NAVIGATION",
-      title: "Work Experience & Deployments",
+      category: "Navigation",
+      title: "Work experience and deployments",
       subtitle: "Jump to production milestones",
       action: () => {
         scrollToSection("#experience");
@@ -97,66 +82,72 @@ export default function InteractiveCommandPalette({
     },
     {
       id: "nav-toolkit",
-      category: "NAVIGATION",
-      title: "Technical Toolkit & Languages",
-      subtitle: "Jump to skills and architectures",
+      category: "Navigation",
+      title: "Technical toolkit and languages",
+      subtitle: "Jump to skills and architecture",
       action: () => {
         scrollToSection("#toolkit");
       },
     },
     {
       id: "nav-about",
-      category: "NAVIGATION",
+      category: "Navigation",
       title: "About Raman Bhardwaj",
-      subtitle: "Jump to background & engineering philosophy",
+      subtitle: "Jump to background and overview",
       action: () => {
         scrollToSection("#about");
       },
     },
     {
       id: "copy-email",
-      category: "CONTACT",
-      title: "Copy Email Address",
+      category: "Contact",
+      title: "Copy email address",
       subtitle: "ramanbhardwaj2005@gmail.com",
       action: () => {
         navigator.clipboard?.writeText("ramanbhardwaj2005@gmail.com");
-        onShowToast("✓ Email copied to clipboard!");
+        onShowToast("Email copied to clipboard");
         sfx.playChime();
       },
     },
     {
       id: "copy-phone",
-      category: "CONTACT",
-      title: "Copy Phone Number",
+      category: "Contact",
+      title: "Copy phone number",
       subtitle: "+91 9318387705",
       action: () => {
         navigator.clipboard?.writeText("+919318387705");
-        onShowToast("✓ Phone number copied to clipboard!");
+        onShowToast("Phone number copied to clipboard");
         sfx.playChime();
       },
     },
     {
       id: "music-toggle",
-      category: "STUDIO",
-      title: musicState?.isPlaying ? "Pause Portfolio Soundtrack" : "Play Portfolio Soundtrack",
+      category: "Studio",
+      title: musicState?.isPlaying
+        ? "Pause portfolio soundtrack"
+        : "Play portfolio soundtrack",
       subtitle: musicState?.isPlaying
         ? `Pause ${musicState?.currentTrack?.title || "soundtrack"}`
-        : `Start studio vinyl deck${musicState?.currentTrack?.title ? ` (${musicState.currentTrack.title})` : ""}`,
+        : `Start studio deck${
+            musicState?.currentTrack?.title
+              ? ` (${musicState.currentTrack.title})`
+              : ""
+          }`,
       action: () => {
         if (!musicState?.isPlaying) {
           musicState?.togglePlay();
-          onShowToast("🎵 Playing soundtrack");
+          onShowToast("Playing soundtrack");
         } else {
           musicState?.togglePlay();
-          onShowToast("⏸ Soundtrack paused");
+          onShowToast("Soundtrack paused");
         }
       },
     },
     {
       id: "open-deck",
-      category: "STUDIO",
-      title: "Open Studio Music Deck",
-      subtitle: "Explore playlist & add songs (MP3, WAV, FLAC, etc.)",
+      category: "Studio",
+      title: "Open studio music deck",
+      subtitle: "Browse playlist and upload tracks (MP3, WAV, FLAC)",
       action: () => {
         onOpenDeck?.();
         if (!musicState?.isPlaying) musicState?.togglePlay();
@@ -164,9 +155,9 @@ export default function InteractiveCommandPalette({
     },
     {
       id: "open-fullscreen-deck",
-      category: "STUDIO",
-      title: "Open Fullscreen Music Studio",
-      subtitle: "Direct-drive 33⅓ RPM turntable & expanded playlist console",
+      category: "Studio",
+      title: "Open fullscreen music studio",
+      subtitle: "Expanded turntable deck and playlist console",
       action: () => {
         musicState?.openFullScreen?.();
         if (!musicState?.isPlaying) musicState?.togglePlay();
@@ -174,23 +165,23 @@ export default function InteractiveCommandPalette({
     },
     {
       id: "toggle-sfx",
-      category: "STUDIO",
-      title: sfxEnabled ? "Mute Sound FX" : "Enable Sound FX",
-      subtitle: "Toggle tactile synthesized audio clicks",
+      category: "Studio",
+      title: sfxEnabled ? "Mute sound effects" : "Enable sound effects",
+      subtitle: "Toggle UI click sound effects",
       action: () => {
         const next = sfx.toggleSound();
         setSfxEnabled(next);
-        onShowToast(next ? "🔔 Sound FX Enabled" : "🔕 Sound FX Muted");
+        onShowToast(next ? "Sound effects enabled" : "Sound effects muted");
       },
     },
     {
       id: "fire-confetti",
-      category: "DELIGHT",
-      title: "Launch Confetti Blast",
-      subtitle: "Shoot neo-brutalist celebratory burst",
+      category: "Extra",
+      title: "Launch confetti",
+      subtitle: "Trigger confetti burst",
       action: () => {
         fireAwwwardsConfetti(0.5, 0.4);
-        onShowToast("🎉 Celebration burst!");
+        onShowToast("Confetti launched");
       },
     },
   ];
@@ -204,7 +195,6 @@ export default function InteractiveCommandPalette({
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Cmd+K or Ctrl+K
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
@@ -216,7 +206,7 @@ export default function InteractiveCommandPalette({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -226,6 +216,7 @@ export default function InteractiveCommandPalette({
   }, [isOpen]);
 
   const handleKeyDownInMenu = (e) => {
+    if (filtered.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filtered.length);
@@ -257,16 +248,19 @@ export default function InteractiveCommandPalette({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label="Command Menu"
+        aria-label="Command menu"
       >
-        {/* Header Search Bar */}
         <div className="cmd-header">
-          <Terminal size={18} className="cmd-header-icon" />
+          <Terminal size={18} className="cmd-header-icon" aria-hidden="true" />
+          <label htmlFor="cmd-search-input" className="sr-only">
+            Search commands
+          </label>
           <input
+            id="cmd-search-input"
             ref={inputRef}
             type="text"
             className="cmd-input"
-            placeholder="Type a command or search (e.g. Wash, Email, Music, Confetti)..."
+            placeholder="Search projects, sections, or actions..."
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -278,20 +272,20 @@ export default function InteractiveCommandPalette({
             type="button"
             className="cmd-close-btn"
             onClick={() => setIsOpen(false)}
-            aria-label="Close Command Palette"
+            aria-label="Close command palette"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Results List */}
         <div className="cmd-results">
           {filtered.length === 0 ? (
             <div className="cmd-empty">No matching commands found.</div>
           ) : (
             filtered.map((item, index) => (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 className={`cmd-item ${index === selectedIndex ? "selected" : ""}`}
                 onClick={() => executeCommand(item)}
                 onMouseEnter={() => setSelectedIndex(index)}
@@ -303,23 +297,28 @@ export default function InteractiveCommandPalette({
                   </div>
                   <span className="cmd-item-sub">{item.subtitle}</span>
                 </div>
-                <ArrowRight size={14} className="cmd-item-arrow" />
-              </div>
+                <ArrowRight size={14} className="cmd-item-arrow" aria-hidden="true" />
+              </button>
             ))
           )}
         </div>
 
-        {/* Palette Footer Shortcuts */}
         <div className="cmd-footer">
           <div className="cmd-key-hints">
-            <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-            <span><kbd>↵</kbd> Select</span>
-            <span><kbd>Esc</kbd> Close</span>
+            <span>
+              <kbd>↑</kbd>
+              <kbd>↓</kbd> Navigate
+            </span>
+            <span>
+              <kbd>↵</kbd> Select
+            </span>
+            <span>
+              <kbd>Esc</kbd> Close
+            </span>
           </div>
-          <span className="cmd-brand">RAMAN.COMMAND // 01</span>
+          <span className="cmd-brand">Command menu</span>
         </div>
       </div>
     </div>
   );
 }
-
