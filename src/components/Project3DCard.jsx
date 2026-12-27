@@ -1,142 +1,73 @@
-import React, { useState, useRef } from "react";
-import { ArrowUpRight, Asterisk } from "lucide-react";
-import { fireAwwwardsConfetti } from "./InteractiveHeroCanvas";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { sfx } from "../utils/sfx";
+import "./ProjectCard.css";
 
-export default function Project3DCard({ project, index }) {
-  const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50, opacity: 0 });
-
-  const handleMouseMove = (e) => {
-    // Disable 3D tilt calculations on mobile touch devices
-    if (window.matchMedia("(hover: none) or (pointer: coarse)").matches) return;
-    if (!cardRef.current) return;
-
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -5.5; // Max 5.5deg
-    const rotateY = ((x - centerX) / centerX) * 5.5;
-
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
-
-    setTilt({
-      rotateX,
-      rotateY,
-      glareX,
-      glareY,
-      opacity: 0.18,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({
-      rotateX: 0,
-      rotateY: 0,
-      glareX: 50,
-      glareY: 50,
-      opacity: 0,
-    });
-  };
-
-  const handleStarClick = (e) => {
-    e.stopPropagation();
-    sfx.playChime();
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (rect.left + rect.width / 2) / window.innerWidth;
-    const y = (rect.top + rect.height / 2) / window.innerHeight;
-    fireAwwwardsConfetti(x, y);
-  };
-
+export default function Project3DCard({ project, featured = false }) {
   return (
     <article
-      ref={cardRef}
-      className={`project-card ${project.color} p${index} awwwards-tilt-card`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-      }}
-      data-cursor="project"
-      data-cursor-text="EXPLORE"
+      className={`work-card work-card--${project.color} ${
+        featured ? "work-card--wide" : ""
+      }`}
+      aria-labelledby={`project-title-${project.number}`}
     >
-      {/* Specular glare shine overlay */}
-      <div
-        className="card-specular-glare"
-        style={{
-          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255, ${tilt.opacity}), transparent 60%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Top Bar with Number & Category */}
-      <div className="project-top">
-        <span
-          className="project-num-badge"
-          onClick={handleStarClick}
-          title="Click for celebration burst!"
-          data-cursor="click"
-          data-cursor-text="BURST ✳"
-        >
-          <span className="project-num">{project.number}</span>
-          <span className="project-build-label">
-            {" "}/ SELECTED BUILD <Asterisk size={12} className="spin-hover" />
-          </span>
-        </span>
-        <span className="project-type">{project.type}</span>
-      </div>
-
-      {/* Main Typography */}
-      <h3>
-        {project.name}
-        <span className="period">.</span>
-      </h3>
-      <h4>{project.headline}</h4>
-      <p className="project-description">{project.description}</p>
-
-      {/* Concise How I Did It Highlight */}
-      {project.howWeDidIt && (
-        <div className="project-how-block">
-          <span className="how-label">HOW I DID IT</span>
-          <p className="project-how-text">{project.howWeDidIt}</p>
+      <header className="work-card__header">
+        <span className="work-card__index">{project.number}</span>
+        <div className="work-card__meta">
+          <span className="work-card__category">{project.type}</span>
+          <span className="work-card__date">{project.date}</span>
         </div>
-      )}
+      </header>
 
-      {/* Stack Badges with micro bounce */}
-      <div className="tags">
-        {project.stack.map((t) => (
-          <span
-            key={t}
-            className="stack-tag"
-            onMouseEnter={() => sfx.playPop()}
+      <div className="work-card__body">
+        <div className="work-card__main">
+          <h3
+            id={`project-title-${project.number}`}
+            className="work-card__title"
           >
-            {t}
-          </span>
-        ))}
-      </div>
+            {project.name}
+          </h3>
+          <h4 className="work-card__headline">{project.headline}</h4>
+          <p className="work-card__description">{project.description}</p>
+        </div>
 
-      {/* Bottom Footer: Date & Live Links */}
-      <div className="project-bottom">
-        <span className="date">{project.date}</span>
-        <div className="project-links">
-          {project.links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sfx.playPop()}
-              data-cursor="external"
-              data-cursor-text="VISIT ↗"
-            >
-              {l.label} <ArrowUpRight size={14} />
-            </a>
-          ))}
+        <div className="work-card__aside">
+          {project.howWeDidIt && (
+            <div className="work-card__note">
+              <span className="work-card__note-label">How I built it</span>
+              <p className="work-card__note-text">{project.howWeDidIt}</p>
+            </div>
+          )}
+
+          <ul className="work-card__stack" aria-label={`${project.name} tech stack`}>
+            {project.stack.map((tech) => (
+              <li key={tech} className="work-card__stack-item">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div className="work-card__actions">
+            {project.links.map((link, linkIndex) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className={`work-card__link ${
+                  linkIndex === 0
+                    ? "work-card__link--primary"
+                    : "work-card__link--secondary"
+                }`}
+                onClick={() => sfx.playPop()}
+                data-cursor="external"
+                data-cursor-text="OPEN"
+              >
+                <span>{link.label}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>

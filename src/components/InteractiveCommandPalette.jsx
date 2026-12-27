@@ -51,19 +51,28 @@ export default function InteractiveCommandPalette({
       },
     },
     {
-      id: "bankvoice",
+      id: "mindcure",
       category: "PROJECTS",
-      title: "BankVoice AI — Speech Intelligence",
-      subtitle: "Jump to Whisper & NLP platform",
+      title: "MindCurePath — Tele-Counselling",
+      subtitle: "Jump to WebRTC & Healthcare platform",
       action: () => {
         scrollToSection("#work");
       },
     },
     {
-      id: "mindcure",
+      id: "noteloo",
       category: "PROJECTS",
-      title: "MindCurePath — Tele-Counselling",
-      subtitle: "Jump to WebRTC & Healthcare platform",
+      title: "Noteloo — 3D Piano & 4K Video Studio",
+      subtitle: "Jump to Three.js, WebCodecs & MIDI audio studio",
+      action: () => {
+        scrollToSection("#work");
+      },
+    },
+    {
+      id: "cutline",
+      category: "PROJECTS",
+      title: "Cutline — Lossless Audio Workstation",
+      subtitle: "Jump to Web Audio cutter, WAV parser & MP3 frame splicer",
       action: () => {
         scrollToSection("#work");
       },

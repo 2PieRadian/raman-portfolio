@@ -49,83 +49,106 @@ const links = {
   play: "https://play.google.com/store/apps/details?id=com.washandwow.app&hl=en_IN",
   ornify: "https://ornify.in",
   mind: "https://mindcurepath.com",
-  bank: "https://github.com/2PieRadian/Voice-Authentication",
   chess: "https://github.com/2PieRadian/chess-engine",
+  noteloo: "https://noteloo-web.onrender.com/dashboard",
+  notelooGithub: "https://github.com/2PieRadian/noteloo",
+  cutline: "https://cutline-phi-blue.vercel.app/",
+  cutlineGithub: "https://github.com/2PieRadian/cutline",
 };
 
 const projects = [
   {
     number: "01",
     name: "Wash and Wow",
-    type: "ON-DEMAND LAUNDRY · MOBILE & WEB",
+    type: "Laundry and home cleaning",
     color: "lime",
-    headline: "Doorstep laundry and home cleaning with live order tracking.",
+    headline: "Doorstep laundry and home cleaning, booked in seconds.",
     description:
-      "A mobile and web booking platform where customers can schedule doorstep laundry and cleaning services, choose convenient morning or evening time slots, and track their order through every step from pickup to wash and return.",
+      "A mobile app and website where people book doorstep laundry or home cleaning, pick a convenient time slot, and follow their order live from pickup to delivery.",
     howWeDidIt:
-      "I built an automated system that matches customer addresses with the closest local branch, coordinates rider pickup and delivery trips, and sends live status notifications directly to the customer's phone.",
+      "I built a system that sends each order to the nearest store, coordinates pickup and delivery riders, and sends live phone updates at every step.",
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "PostgreSQL"],
-    date: "APRIL 2026 — MAY 2026",
+    date: "Apr to May 2026",
     links: [
-      { label: "Website", href: links.wash },
+      { label: "Visit Website", href: links.wash },
       { label: "Google Play", href: links.play },
     ],
   },
   {
     number: "02",
     name: "Ornify",
-    type: "LUXURY E-COMMERCE · CUSTOM GIFT BUILDER",
+    type: "Custom gift store",
     color: "coral",
-    headline: "Custom gift box builder and personalized luxury shopping.",
+    headline: "Build and preview your own custom gift box online.",
     description:
-      "An e-commerce store featuring a custom gift box builder where shoppers can pick a designer box, hand-select matching jewelry and lifestyle gifts, add a personalized printed greeting card, and preview the gift before checkout.",
+      "An online gift store where shoppers pick a box, fill it with jewelry and lifestyle items, add a personal message card, and preview the finished gift before buying.",
     howWeDidIt:
-      "I built an interactive box builder that calculates remaining box space and pricing in real time, integrated instant pincode delivery checks, and connected live courier tracking from checkout to doorstep delivery.",
+      "I built an interactive box builder that tracks space and price as you add items, checks if delivery is available in your area, and tracks the parcel to your door.",
     stack: ["React.js", "TypeScript", "Node.js", "Express", "Supabase"],
-    date: "SEP 2026 — OCT 2026",
+    date: "Sep to Oct 2026",
     links: [{ label: "Visit Ornify", href: links.ornify }],
   },
   {
     number: "03",
-    name: "BankVoice AI",
-    type: "VOICE INTELLIGENCE · BANKING ANALYTICS",
-    color: "lilac",
-    headline: "Real-time speech intelligence and customer support assistant.",
+    name: "MindCurePath",
+    type: "Online therapy",
+    color: "ink",
+    headline: "Book private online therapy sessions with licensed counsellors.",
     description:
-      "A voice intelligence tool for banking call centers that listens to customer calls, converts spoken conversation into text in real time, and identifies caller mood and urgency.",
+      "A web and mobile platform where people find therapists by specialty, book private 1-on-1 video sessions, and take confidential mental wellness check-ins.",
     howWeDidIt:
-      "I created an audio processing system that categorizes caller issues, verifies caller voices for security, and immediately flags distressed callers or suspected fraud to help support teams respond quickly.",
-    stack: ["Python", "Speech-to-Text", "NLP", "FastAPI"],
-    date: "NOV 2026",
-    links: [{ label: "GitHub repository", href: links.bank }],
+      "I built a booking calendar that prevents double-bookings, added private built-in video calls, and created a dashboard to verify therapists and manage schedules.",
+    stack: ["React Native", "React.js", "Node.js", "TypeScript", "PostgreSQL"],
+    date: "Dec 2025 to Mar 2026",
+    links: [{ label: "Visit MindCurePath", href: links.mind }],
   },
   {
     number: "04",
-    name: "MindCurePath",
-    type: "MENTAL HEALTHCARE · TELE-COUNSELLING",
-    color: "ink",
-    headline: "Tele-therapy platform with live video sessions and smart scheduling.",
+    name: "Noteloo",
+    type: "Browser piano studio",
+    color: "coral",
+    headline: "Turn piano music into 4K videos and studio audio in your browser.",
     description:
-      "A mental wellness platform across mobile and web where users can discover licensed therapists by specialty, book 1-on-1 private video therapy sessions, and complete confidential self-assessment health quizzes.",
+      "A web studio where pianists drop in a MIDI song or plug in a real keyboard to customize a 3D or 2D piano stage, convert MIDI into realistic piano audio, and export watermark-free 4K videos.",
     howWeDidIt:
-      "I built a calendar booking engine that prevents double-booking, integrated secure video calling for private sessions, and developed an administrative dashboard to verify therapist credentials and manage schedules.",
-    stack: ["React Native", "React.js", "Node.js", "TypeScript", "PostgreSQL"],
-    date: "DEC 2025 — MARCH 2026",
-    links: [{ label: "Visit platform", href: links.mind }],
+      "I built a frame-by-frame video engine and realistic grand piano sound mixer that run right in the browser, backed by cloud saving for projects and recordings.",
+    stack: ["React", "TypeScript", "Three.js", "WebCodecs", "Fastify"],
+    date: "Dec 2026",
+    links: [
+      { label: "Open Noteloo", href: links.noteloo },
+      { label: "GitHub", href: links.notelooGithub },
+    ],
   },
   {
     number: "05",
-    name: "Distributed Java Chess Engine",
-    type: "CHESS ENGINE · MULTIPLAYER SERVER",
-    color: "lime",
-    headline: "Real-time multiplayer chess engine built from scratch in Java.",
+    name: "Cutline",
+    type: "Browser audio editor",
+    color: "lilac",
+    headline: "Cut, trim, and rearrange audio files without losing sound quality.",
     description:
-      "A fast online chess platform where two players can join a game room and play live chess with instant move validation, timers, and checkmate detection.",
+      "A browser audio editor where you can split songs, cut out unwanted parts, add smooth fades, and drag sections into a new order, all without uploading your files.",
     howWeDidIt:
-      "I programmed all chess rules and move calculations from scratch in Java, connecting players through real-time communication so every move and game state updates across screens with zero delay.",
+      "I built custom audio tools right in the browser that edit and export WAV and MP3 files directly at their original quality, with live waveform editing and instant playback.",
+    stack: ["React", "TypeScript", "Web Audio API", "HTML5 Canvas", "Vite"],
+    date: "Dec 2026",
+    links: [
+      { label: "Open Cutline", href: links.cutline },
+      { label: "GitHub", href: links.cutlineGithub },
+    ],
+  },
+  {
+    number: "06",
+    name: "Distributed Java Chess Engine",
+    type: "Live multiplayer chess",
+    color: "lime",
+    headline: "Play live online chess against another player in real time.",
+    description:
+      "A multiplayer chess game where two players join a room and play live matches with rule validation, game clocks, and automatic checkmate detection.",
+    howWeDidIt:
+      "I wrote every chess rule and move check from scratch in Java and connected players live so every move appears on both screens right away.",
     stack: ["Java", "OOP", "WebSockets", "REST APIs"],
-    date: "IN PROGRESS",
-    links: [{ label: "GitHub repository", href: links.chess }],
+    date: "In progress",
+    links: [{ label: "View on GitHub", href: links.chess }],
   },
 ];
 
@@ -848,10 +871,14 @@ function App() {
             </p>
           </div>
 
-          {/* High-End 3D Tilt Project Cards */}
-          <div className="project-grid">
+          {/* Editorial Project Showcase Grid */}
+          <div className="projects-showcase-grid">
             {projects.map((p, i) => (
-              <Project3DCard key={p.number} project={p} index={i} />
+              <Project3DCard
+                key={p.number}
+                project={p}
+                featured={i === 2 || i === 5}
+              />
             ))}
           </div>
         </section>

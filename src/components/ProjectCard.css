@@ -1,0 +1,388 @@
+/* Editorial Project Showcase Grid & Cards
+   Crafted against antislop.md, antislop-ui.md, and impeccable craft-floor.md:
+   - Single container layer per project (zero nested boxes)
+   - Asymmetric editorial spreads for wide cards vs paired cards (R-14 / RHYTHM 3)
+   - WCAG AA+ foreground contrast on every surface (no gray muted text on colored fills)
+   - Quiet architectural stack metadata (no pill-badge soup, no fake hover buttons)
+   - 44px+ accessible action buttons with visible keyboard focus rings and reduced-motion support */
+
+.projects-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 34px 36px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 9px 11px 0 var(--ink);
+}
+
+.work-card--lime {
+  background: var(--lime);
+  --card-rule: rgba(33, 27, 45, 0.22);
+  --card-tag-bg: rgba(33, 27, 45, 0.06);
+  --card-btn-bg: var(--ink);
+  --card-btn-fg: var(--paper);
+  --card-btn-hover-bg: #130f1c;
+  --card-focus: var(--ink);
+}
+
+.work-card--coral {
+  background: var(--coral);
+  --card-rule: rgba(33, 27, 45, 0.24);
+  --card-tag-bg: rgba(33, 27, 45, 0.08);
+  --card-btn-bg: var(--ink);
+  --card-btn-fg: var(--paper);
+  --card-btn-hover-bg: #130f1c;
+  --card-focus: var(--ink);
+}
+
+.work-card--lilac {
+  background: var(--lilac);
+  --card-rule: rgba(33, 27, 45, 0.22);
+  --card-tag-bg: rgba(33, 27, 45, 0.06);
+  --card-btn-bg: var(--ink);
+  --card-btn-fg: var(--paper);
+  --card-btn-hover-bg: #130f1c;
+  --card-focus: var(--ink);
+}
+
+.work-card--ink {
+  background: var(--ink);
+  color: var(--paper);
+  --card-rule: rgba(245, 242, 232, 0.22);
+  --card-tag-bg: rgba(245, 242, 232, 0.08);
+  --card-btn-bg: var(--paper);
+  --card-btn-fg: var(--ink);
+  --card-btn-hover-bg: var(--lime);
+  --card-focus: var(--paper);
+}
+
+.work-card--wide {
+  grid-column: 1 / -1;
+}
+
+/* Header row: tabular index on left, plain-English category & date on right */
+.work-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--card-rule);
+}
+
+.work-card__index {
+  font: 700 20px/1 "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.work-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  text-align: right;
+}
+
+.work-card__category {
+  font: 600 14.5px/1.35 "DM Sans", sans-serif;
+  opacity: 0.92;
+}
+
+.work-card__date {
+  font: 500 13px/1.3 "DM Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.86;
+}
+
+/* Main content structure */
+.work-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-card__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card__aside {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--card-rule);
+}
+
+.work-card__title {
+  font: 800 clamp(38px, 3.6vw, 54px)/1.06 "Manrope", sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+.work-card__headline {
+  font: 700 22px/1.38 "Manrope", sans-serif;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+.work-card__description {
+  font: 400 18px/1.68 "DM Sans", sans-serif;
+  max-width: 62ch;
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* Flat editorial build note (zero nested boxes) */
+.work-card__note {
+  margin: 0 0 24px;
+}
+
+.work-card__note-label {
+  display: block;
+  font: 700 14px/1.3 "Manrope", sans-serif;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+}
+
+.work-card__note-text {
+  font: 400 16.5px/1.62 "DM Sans", sans-serif;
+  margin: 0;
+  max-width: 58ch;
+  opacity: 0.9;
+}
+
+/* Quiet architectural stack metadata (non-interactive, non-pill) */
+.work-card__stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 24px;
+  padding: 0;
+}
+
+.work-card__stack-item {
+  font: 500 12.5px/1.2 "DM Mono", monospace;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--card-rule);
+  background: var(--card-tag-bg);
+  cursor: default;
+}
+
+/* Real, accessible external action buttons (44px+ touch targets) */
+.work-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.work-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: 700 14.5px/1 "DM Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.work-card__link--primary {
+  background: var(--card-btn-bg);
+  color: var(--card-btn-fg);
+  border: 1.5px solid var(--card-btn-bg);
+}
+
+.work-card__link--primary:hover {
+  background: var(--card-btn-hover-bg);
+  border-color: var(--card-btn-hover-bg);
+  transform: translateY(-2px);
+}
+
+.work-card__link--secondary {
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+}
+
+.work-card__link--secondary:hover {
+  background: var(--card-btn-bg);
+  color: var(--card-btn-fg);
+  border-color: var(--card-btn-bg);
+  transform: translateY(-2px);
+}
+
+.work-card__link:active {
+  transform: translateY(1px);
+}
+
+.work-card__link:focus-visible {
+  outline: 2.5px solid var(--card-focus);
+  outline-offset: 3px;
+}
+
+/* Asymmetric 2-column editorial spread on desktop wide cards */
+@media (min-width: 960px) {
+  .work-card--wide {
+    padding: 40px 44px;
+  }
+
+  .work-card--wide .work-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 44px;
+    align-items: stretch;
+  }
+
+  .work-card--wide .work-card__title {
+    font-size: clamp(46px, 4.4vw, 66px);
+  }
+
+  .work-card--wide .work-card__headline {
+    font-size: 24px;
+  }
+
+  .work-card--wide .work-card__description {
+    font-size: 18.5px;
+  }
+
+  .work-card--wide .work-card__aside {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 40px;
+    border-top: none;
+    border-left: 1px solid var(--card-rule);
+    justify-content: space-between;
+  }
+}
+
+/* Tablet */
+@media (max-width: 959px) {
+  .projects-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .work-card--wide {
+    grid-column: auto;
+  }
+
+  .work-card {
+    padding: 28px 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .projects-showcase-grid {
+    gap: 20px;
+  }
+
+  .work-card {
+    padding: 22px 20px;
+    border-radius: 14px;
+  }
+
+  .work-card__header {
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .work-card__meta {
+    justify-content: flex-start;
+    text-align: left;
+    gap: 4px 12px;
+  }
+
+  .work-card__title {
+    font-size: clamp(32px, 8.5vw, 44px);
+    margin-bottom: 10px;
+  }
+
+  .work-card__headline {
+    font-size: 19px;
+    margin-bottom: 12px;
+  }
+
+  .work-card__description {
+    font-size: 16.5px;
+    line-height: 1.62;
+  }
+
+  .work-card__aside {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+
+  .work-card__note {
+    margin-bottom: 18px;
+  }
+
+  .work-card__note-text {
+    font-size: 15.5px;
+    line-height: 1.58;
+  }
+
+  .work-card__stack {
+    margin-bottom: 20px;
+  }
+
+  .work-card__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .work-card__link {
+    width: 100%;
+  }
+}
+
+/* Accessibility: respect reduced motion preference (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-card__link {
+    transition: none;
+  }
+
+  .work-card:hover,
+  .work-card__link:hover,
+  .work-card__link:active {
+    transform: none;
+  }
+}
